@@ -1,0 +1,38 @@
+# Networking: LAN, Tailscale & Public Internet
+
+## Mode 1 — Local Area Network (LAN)
+
+Best when the production PC and camera laptops are on the same venue network. Works **without internet access**.
+
+- Connect the production PC via Ethernet and camera laptops via 5 GHz Wi-Fi.
+- Disable wireless client/AP isolation on the router.
+- Select your active LAN interface under **Network → Local LAN**.
+- Example destination: `srt://192.0.2.10:9001`
+
+## Mode 2 — Tailscale Private Network (v1.0 Required)
+
+Best when camera laptops are on **different physical networks** from the production PC.
+
+1. Install Tailscale separately on the production PC and every camera laptop.
+2. Sign all devices into the same tailnet and authorise them.
+3. Permit UDP SRT ports (for example `9001-9099`) in tailnet ACLs/grants and OS firewalls.
+4. Open **Network → Tailscale** to verify installation, service state, IPv4 (`100.x.x.x`), MagicDNS hostname, and peer connectivity (`Direct`, `Relayed`, or `Unknown`).
+5. No tailnet administrator API key is required. **SRT encryption stays enabled independently.**
+
+> Tailscale uses direct peer-to-peer links when possible and DERP relays otherwise. Relayed connections may increase latency and reduce maximum bitrate.
+
+## Mode 3 — Public Internet
+
+Best for direct streaming to a publicly reachable IPv4/IPv6 address or DDNS hostname (for example `stream.example.com`).
+
+- **UDP forwarding is required** — TCP forwarding alone will not work.
+- Example router rules: External UDP `9001 → Production PC UDP 9001`, `9002 → 9002`, `9003 → 9003`.
+- **Never forward OBS WebSocket port `4455`.**
+- If your ISP uses **CGNAT** (`100.64.0.0/10`) or blocks inbound UDP, port forwarding will not work — use **Tailscale** instead.
+- Local UDP bind checks cannot prove external internet reachability; always test from outside your local network.
+
+## Firewall Rules (Windows PowerShell)
+
+```powershell
+New-NetFirewallRule -DisplayName "SRT Camera System UDP" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 9001,9002,9003
+```

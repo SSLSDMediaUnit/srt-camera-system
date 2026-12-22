@@ -1,0 +1,39 @@
+# Getting Started
+
+## System Requirements
+
+- **Operating System:** Windows 10/11 or macOS
+- **Node.js:** Supported LTS release (v20+ recommended)
+- **Package Manager:** `npm` (included with Node.js)
+- **OBS Studio:** With **OBS WebSocket v5** enabled and an OBS/FFmpeg build that supports SRT
+- **Optional:** Tailscale installed on the production PC and camera laptops for Tailscale mode
+
+## Installation
+
+```bash
+npm install
+npm run setup
+npm run build
+```
+
+`npm run setup` creates `.env` with freshly generated `DASHBOARD_PASSPHRASE`, `SESSION_SECRET`, and `CREDENTIAL_ENCRYPTION_KEY`. Save the encryption key separately in a secure vault!
+
+## Database Initialization & First Launch
+
+```bash
+npm run db:migrate
+npm run db:seed
+npm start
+```
+
+For development across backend, dashboard, and docs concurrently:
+
+```bash
+npm run dev
+```
+
+Open `http://127.0.0.1:3000` in your browser, unlock the dashboard with your master passphrase, and open `/docs` anytime without authentication.
+
+## Server Binding
+
+By default the server binds to `HOST=127.0.0.1` (production PC only). To allow remote dashboard access over LAN or Tailscale, set `HOST=0.0.0.0` together with firewall rules and a strong passphrase. **Never expose OBS WebSocket (port 4455) publicly.**

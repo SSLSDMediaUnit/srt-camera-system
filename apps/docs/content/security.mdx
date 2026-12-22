@@ -1,0 +1,15 @@
+# Security & Backups
+
+## Security Model
+
+- **Dashboard Access:** Master passphrase in `.env` checked with constant-time SHA-256 comparison, HTTP-only session cookies, CSRF tokens on all mutations, login rate limiting, and authenticated Socket.IO handshakes.
+- **Credential Encryption:** Unique per-camera SRT passphrases encrypted at rest with AES-256-GCM.
+- **OBS Config Risk:** OBS Studio may persist full SRT URLs (including passphrases) inside its profile/scene JSON files on disk. Protect the production PC user account, OBS config folder, SQLite DB, `.env`, and backups.
+- **Tailscale Security:** Tailscale encryption does not replace SRT encryption. Both remain enabled together.
+- **Secret Redaction:** Passphrases, passwords, session secrets, and encryption keys are stripped from system logs and diagnostic exports.
+
+## Backups & Recovery
+
+Use **Settings & Backups** (or `pnpm backup`) to create online WAL-consistent SQLite backups with SHA-256 checksums and configurable retention.
+
+> **Important:** `CREDENTIAL_ENCRYPTION_KEY` is intentionally excluded from database backups and diagnostic archives. Back it up separately in a secure password manager or offline vault.

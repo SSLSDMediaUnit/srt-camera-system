@@ -1,0 +1,18 @@
+# Router & UDP Port Forwarding
+
+SRT uses **UDP**, not TCP. Forwarding TCP alone will prevent cameras from connecting.
+
+## Example Port Forwarding Table
+
+| Camera Slot | Protocol | External Port | Internal Host | Internal Port |
+| --- | --- | --- | --- | --- |
+| CAM-0001 | UDP | 9001 | `192.0.2.10` | 9001 |
+| CAM-0002 | UDP | 9002 | `192.0.2.10` | 9002 |
+| CAM-0003 | UDP | 9003 | `192.0.2.10` | 9003 |
+
+## Security Rules
+
+- Forward **only** the required SRT UDP ports.
+- **Never forward OBS WebSocket port `4455`.**
+- **Never expose the dashboard unauthenticated** to the public internet.
+- Assign a DHCP reservation to the production PC so router forwarding rules never break after a reboot.

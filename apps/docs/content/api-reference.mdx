@@ -1,0 +1,30 @@
+# API Reference
+
+All `/api/*` endpoints return a standard envelope:
+
+```json
+{
+  "ok": true,
+  "data": {},
+  "timestamp": "2026-01-01T00:00:00.000Z"
+}
+```
+
+## Authentication & CSRF
+
+- Public routes: `GET /api/system/health`, `GET /api/system/version`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/session`.
+- All other routes require the HTTP-only session cookie `srt_session`.
+- Mutating requests (`POST`, `PATCH`, `DELETE`) also require the `x-csrf-token` header matching the CSRF token returned at login.
+
+## Endpoints
+
+- `/api/auth` — `POST /login`, `POST /logout`, `GET /session`
+- `/api/cameras` — `GET /`, `POST /`, `GET /:id`, `PATCH /:id`, `DELETE /:id`, `POST /:id/rotate-credentials`, `POST /:id/revoke-credentials`, `GET /:id/connection-details` (`Cache-Control: no-store`), `GET /:id/history`
+- `/api/events` — `GET /`, `POST /`, `GET /:id`, `PATCH /:id`, `DELETE /:id`, `POST /:id/start`, `POST /:id/stop`, `POST /:id/archive`
+- `/api/profiles` — `GET /`, `POST /`, `PATCH /:id`, `DELETE /:id`, `POST /:id/duplicate`
+- `/api/obs` — `GET /status`, `POST /connect`, `POST /disconnect`, `GET /scenes`, `GET /sources`, `POST /sources/:name/enabled`, `POST /reconcile`
+- `/api/network` — `GET /interfaces`, `GET /status`, `GET /modes`, `GET /ports`, `POST /test`, `POST /configuration`
+- `/api/network/tailscale` — `GET /status`, `GET /address`, `POST /diagnostics`
+- `/api/network/public` — `GET /address`, `POST /test`
+- `/api/monitoring` — `GET /status`, `GET /cameras`, `GET /logs`
+- `/api/system` — `GET /health`, `GET /version`, `GET /settings`, `PATCH /settings`, `GET /backups`, `POST /backup`, `POST /restore`, `POST /backups/validate`, `GET /diagnostics-export`

@@ -1,0 +1,45 @@
+# Developer Reference
+
+## Monorepo Layout
+
+```text
+srt-camera-system/
+├── apps/
+│   ├── server/       # Fastify, Socket.IO, OBS WebSocket v5, Tailscale CLI
+│   ├── dashboard/    # React, Vite, Tailwind CSS, shadcn/ui-style components
+│   └── docs/         # Public MDX documentation portal
+├── packages/
+│   ├── config/       # dotenv + Zod environment validation
+│   ├── database/     # Drizzle ORM schema, SQLite WAL, migrations, seed
+│   ├── shared/       # Types, constants, redaction utilities
+│   └── validation/   # Shared Zod request schemas
+├── scripts/          # Key generator and backup scripts
+└── tests/            # Vitest unit & integration test suite
+```
+
+## API Overview
+
+All `/api/*` endpoints except `/api/system/health`, `/api/system/version`, and `/api/auth/*` require authentication (HTTP-only session cookie + `x-csrf-token` header for mutations).
+
+- `/api/auth` — `login`, `logout`, `session`
+- `/api/cameras` — CRUD, `rotate-credentials`, `revoke-credentials`, `connection-details`, `history`
+- `/api/events` — CRUD, `start`, `stop`, `archive`
+- `/api/profiles` — CRUD, `duplicate`
+- `/api/obs` — `status`, `connect`, `disconnect`, `scenes`, `sources`
+- `/api/network` — `interfaces`, `status`, `modes`, `ports`, `test`, `configuration`
+- `/api/network/tailscale` — `status`, `address`, `diagnostics`
+- `/api/network/public` — `address`, `test`
+- `/api/monitoring` — `status`, `cameras`, `logs`
+- `/api/system` — `health`, `version`, `settings`, `backups`, `backup`, `restore`, `diagnostics-export`
+
+## SQLite Tables (14)
+
+`cameras`, `camera_credentials`, `event_profiles`, `profile_cameras`, `events`, `event_cameras`, `srt_ports`, `obs_sources`, `network_profiles`, `event_network_configs`, `camera_network_overrides`, `settings`, `connection_history`, `system_logs`.
+
+## Running Tests
+
+```bash
+npm run typecheck
+npm test
+npm run build
+```

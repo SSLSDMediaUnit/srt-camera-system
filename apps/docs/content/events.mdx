@@ -1,0 +1,24 @@
+# Events & Profiles
+
+## Built-In Sports Profiles
+
+| Profile | Default Camera Slots |
+| --- | --- |
+| Football | 3 (Main, Side, Goal) |
+| Cricket | 3 (Main, Pitch, Wide) |
+| Volleyball | 2 (Main, Baseline) |
+| Basketball | 2 (Main, Hoop) |
+| Athletics | 2 (Track, Finish) |
+
+Custom profiles support any number of camera slots for concerts, graduations, ceremonies, interviews, or other sports.
+
+## Event Lifecycle
+
+```text
+DRAFT → READY → ACTIVE → STOPPED → ARCHIVED
+```
+
+- **Snapshots:** When an event is created, it captures an immutable snapshot of its profile layout. Editing a profile later never silently alters existing events.
+- **Starting an Event:** Allocates unique SRT UDP ports, verifies active credentials exist, creates/updates **app-managed** OBS Media Sources, and rolls back automatically if startup fails.
+- **Stopping an Event:** Safely releases allocated SRT ports and removes only app-managed temporary OBS sources (never touching unrelated OBS scenes or inputs).
+- **Per-Camera Network Overrides:** Each event has a default network mode, and individual cameras may optionally override their destination host/mode.

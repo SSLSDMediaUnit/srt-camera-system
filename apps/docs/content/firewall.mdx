@@ -1,0 +1,19 @@
+# Firewall Configuration
+
+Allow inbound **UDP** traffic on your configured SRT port range (default `9001–9099`).
+
+## Windows PowerShell (Run as Administrator)
+
+```powershell
+New-NetFirewallRule -DisplayName "SRT Camera System UDP" -Direction Inbound -Action Allow -Protocol UDP -LocalPort 9001,9002,9003
+```
+
+## macOS
+
+1. Open **System Settings → Network → Firewall**.
+2. Allow **OBS Studio** to accept incoming connections.
+3. If using `pf` or a managed school firewall, allow inbound UDP on `9001–9099`.
+
+## LAN Access to Dashboard
+
+When binding `HOST=0.0.0.0` for remote dashboard access over LAN or Tailscale, restrict TCP port `3000` to your local subnet or Tailscale interface only. Keep OBS WebSocket (`4455`) bound to `127.0.0.1`.

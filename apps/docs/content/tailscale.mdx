@@ -1,0 +1,21 @@
+# Tailscale Mode (Required in v1.0)
+
+Tailscale lets camera laptops on **different physical networks** send encrypted SRT streams directly to the production PC without router port forwarding.
+
+## Required Setup
+
+1. Install Tailscale separately on the production PC and every camera laptop.
+2. Sign all devices into the same tailnet and authorise them.
+3. Ensure tailnet ACLs/grants allow camera devices to reach the production PC on your SRT **UDP** ports (for example `9001-9099`).
+4. Open **Network → Tailscale** and click **Run Tailscale Diagnostics**.
+
+## Diagnostics Explained
+
+| Field | Meaning |
+| --- | --- |
+| Installed / Running | Detected locally from the `tailscale` CLI without any admin API key |
+| Tailscale IPv4 / IPv6 | Addresses assigned to the production PC (`100.x.x.x`) |
+| MagicDNS Hostname | Optional DNS name when enabled on the tailnet |
+| Connectivity Type | `direct`, `relayed` (DERP), or `unknown` when not explicitly reported |
+
+> **Security:** Tailscale provides a private encrypted transport layer, but **SRT encryption remains enabled independently**. Never rely on tailnet membership as a substitute for per-camera SRT passphrases.

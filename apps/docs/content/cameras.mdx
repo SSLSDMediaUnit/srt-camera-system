@@ -1,0 +1,21 @@
+# Cameras & Credentials
+
+Every physical camera receives a **permanent unique identity** (for example `CAM-0001`) and a unique application username (for example `football_cam_01`).
+
+## Persistent Encrypted Credentials
+
+- Each camera gets a cryptographically generated SRT passphrase stored encrypted at rest using **AES-256-GCM** (`CREDENTIAL_ENCRYPTION_KEY`).
+- Credentials persist between events and across network mode switches.
+- Operators can explicitly **Reveal**, **Rotate**, or **Revoke** credentials from the Cameras page.
+- Connection-detail endpoints return `Cache-Control: no-store` headers and secrets are redacted from logs and diagnostic exports.
+
+## Manual Camera Laptop Setup
+
+1. Open the **Cameras** page and click **Reveal** on the assigned camera.
+2. Copy the generated **Sender URL (`mode=caller`)**.
+3. On the camera laptop, open **OBS Studio → Settings → Stream → Service: Custom…**
+4. Paste the SRT URL into **Server** (leave Stream Key empty).
+5. Ensure outbound UDP traffic to the destination IP/hostname and port is allowed.
+6. Click **Start Streaming** and confirm the status updates in Live Monitoring.
+
+> Note: Application usernames are internal identifiers. SRT encryption uses the unique passphrase (`pbkeylen=32`) and protects stream confidentiality.

@@ -1,0 +1,30 @@
+# System Architecture
+
+```text
+  CAMERA LAPTOPS (OBS Senders - SRT Caller)
+      |              |              |
+   Camera 1       Camera 2       Camera 3
+      +--------------+--------------+
+                     |
+          Encrypted SRT (UDP)
+                     |
+      +--------------+--------------+
+      |              |              |
+     LAN         Tailscale      Internet
+      |              |              |
+      +--------------+--------------+
+                     |
+          PRODUCTION PC (OBS Studio)
+        SRT Listeners → Scenes → Output
+
+   SRT Camera System (Fastify + React + SQLite)
+        └── OBS WebSocket v5 (127.0.0.1:4455)
+        └── Tailscale CLI (read-only status)
+        └── Socket.IO (authenticated real-time)
+```
+
+## Key Design Decisions
+
+- **No custom video pipeline:** OBS Studio handles decoding, composition, switching, recording, and output.
+- **No Electron / Python / PostgreSQL / MongoDB:** Single Node.js + TypeScript + React + SQLite monorepo managed with `npm` workspaces.
+- **Offline-first:** Dashboard, cameras, events, profiles, LAN streaming, OBS control, monitoring, and SQLite work without internet access.

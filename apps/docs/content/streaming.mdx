@@ -1,0 +1,25 @@
+# SRT Streaming & OBS Configuration
+
+## URL Structure
+
+The server generates validated caller and listener SRT URLs following OBS/FFmpeg `libsrt` syntax:
+
+```text
+# Camera laptop (sender / caller)
+srt://DESTINATION_HOST:9001?mode=caller&latency=120000&transtype=live&pbkeylen=32&passphrase=REDACTED
+
+# Production PC (receiver / listener)
+srt://0.0.0.0:9001?mode=listener&latency=120000&transtype=live&pbkeylen=32&passphrase=REDACTED&timeout=5000000
+```
+
+## Example Port Allocation
+
+- `CAM-0001` → UDP `9001` (`CAM_01_MAIN`)
+- `CAM-0002` → UDP `9002` (`CAM_02_SIDE`)
+- `CAM-0003` → UDP `9003` (`CAM_03_GOAL`)
+
+Always test SRT URL parameters against your installed OBS/FFmpeg build before a live broadcast.
+
+## OBS WebSocket v5 Integration
+
+SRT Camera System tracks every source it creates inside its SQLite `obs_sources` table. It refuses to overwrite unrelated existing OBS inputs that share a name, and OBS remains fully usable even if the dashboard backend is stopped.

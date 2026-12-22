@@ -1,0 +1,24 @@
+# Public Internet Mode
+
+Public Internet mode allows camera laptops to send SRT streams directly to a publicly reachable IPv4/IPv6 address or DDNS hostname (example: `stream.example.com`).
+
+## Requirements
+
+- Publicly reachable IPv4 address (not behind ISP CGNAT) or IPv6 address.
+- Optional dynamic DNS hostname pointing to the production site.
+- Router **UDP** port forwarding rules for every assigned camera port.
+- Host firewall rules allowing inbound UDP traffic.
+
+## Local Checks vs External Reachability
+
+The dashboard intentionally separates:
+
+1. **Local UDP port availability** (bind probe on the production PC).
+2. **Local firewall configuration** (`unverified` unless confirmed manually).
+3. **Public address configuration** (manual IP/hostname or optional external IP discovery).
+4. **Externally verified reachability** (always test from outside your local network!).
+5. **Actual SRT connection status** (reported live via OBS).
+
+## CGNAT Warning
+
+If your WAN address falls inside `100.64.0.0/10` (carrier-grade NAT) or your ISP blocks inbound UDP, standard port forwarding will fail. Use **Tailscale mode** instead.

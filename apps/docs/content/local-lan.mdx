@@ -1,0 +1,23 @@
+# Local Area Network (LAN) Mode
+
+LAN mode is designed for productions where the production PC and camera laptops share the same local network. It works **completely offline** without internet access or Tailscale.
+
+## Recommended Physical Layout
+
+- Production PC connected via **Ethernet**.
+- Camera laptops connected via **5 GHz Wi-Fi** on a dedicated production SSID.
+- **Wireless client / AP isolation disabled** on the router.
+- Static IP or DHCP reservation for the production PC (example: `192.0.2.10`).
+
+## Example Destination
+
+```text
+srt://192.0.2.10:9001?mode=caller&latency=120000&transtype=live&pbkeylen=32&passphrase=REDACTED
+```
+
+## Checklist
+
+1. Open **Network → Local LAN** and select the camera-facing Ethernet/Wi-Fi interface.
+2. Click **Test Local UDP Ports** to confirm ports `9001–9003` are free locally.
+3. Permit inbound **UDP** traffic on those ports in your OS firewall.
+4. Assign cameras to an event in **LAN** mode and share each camera's sender URL.

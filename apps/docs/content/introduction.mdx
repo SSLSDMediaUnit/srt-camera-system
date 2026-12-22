@@ -1,0 +1,22 @@
+# SRT Camera System Overview
+
+**SRT Camera System** (`srt-camera-system` v1.0.0) is a self-hosted, browser-based platform for managing multiple wireless camera feeds and **OBS Studio** production workflows.
+
+It runs on your production PC alongside OBS Studio and handles camera registration, encrypted per-camera SRT credentials, event preparation, OBS listener configuration, network mode selection, and live monitoring.
+
+## Definitive Operating Principle
+
+> **Register cameras once → Select an event → Select a network mode → Assign cameras → Generate SRT connections → Connect camera laptops → Produce through OBS.**
+
+## Three First-Class Network Modes
+
+1. **Local Area Network (LAN)** — Works completely offline when the production PC and camera laptops share a local Ethernet/Wi-Fi network.
+2. **Tailscale Private Network** — Connect camera laptops across different physical networks securely through your tailnet without router port forwarding.
+3. **Public Internet** — Direct encrypted SRT streaming to a public IP or DNS hostname with router UDP port forwarding.
+
+Your permanent camera identities (`CAM-0001`, `CAM-0002`, …) and encrypted credentials stay the same regardless of which network mode you select.
+
+## Division of Responsibility
+
+- **SRT Camera System** manages camera records, credentials, events, profiles, SRT URLs, port allocations, network diagnostics, and OBS source configuration via OBS WebSocket v5.
+- **OBS Studio** handles video reception, decoding, composition, scene switching, recording, and final broadcast output.

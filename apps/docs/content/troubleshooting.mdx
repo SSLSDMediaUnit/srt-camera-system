@@ -1,0 +1,28 @@
+# Troubleshooting
+
+## Camera Disconnected
+
+- Verify the camera laptop OBS Studio is actively streaming and using the exact Sender URL (`mode=caller`).
+- Confirm the SRT passphrase was not rotated after the camera laptop was configured.
+- Check **Live Monitoring** to distinguish *not yet connected* from *previously connected and dropped*.
+
+## OBS Connection Errors
+
+- Ensure OBS Studio is running and **Tools → WebSocket Server Settings** is enabled on port `4455`.
+- Confirm `OBS_HOST`, `OBS_PORT`, and `OBS_PASSWORD` match `.env`.
+
+## LAN Errors
+
+- Disable wireless client isolation / AP isolation on the router or access point.
+- Allow inbound **UDP** ports (`9001-9099`) in Windows Defender Firewall or macOS firewall.
+
+## Tailscale Errors
+
+- Confirm Tailscale is installed, running, and signed into the same tailnet on both PCs.
+- Check whether peers show **Relayed** (DERP) — lower bitrate slightly or check NAT/firewall settings to allow direct UDP hole-punching.
+- If `tailscale` is installed in a non-standard directory, set `TAILSCALE_CLI_PATH` in `.env`.
+
+## Public Internet Errors
+
+- Verify router rules forward **UDP** (not TCP-only) to the production PC's LAN IP.
+- Check for ISP **CGNAT** (`100.64.0.0/10` WAN address). Switch to Tailscale if inbound UDP is blocked.

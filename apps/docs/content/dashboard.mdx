@@ -1,0 +1,19 @@
+# Dashboard Guide
+
+## Authentication
+
+The private dashboard is protected by a master passphrase configured in `.env` (`DASHBOARD_PASSPHRASE`).
+
+- Sessions use HTTP-only HMAC-signed cookies and expire automatically after `SESSION_TTL_HOURS`.
+- All mutating API requests (`POST`, `PATCH`, `DELETE`) require a valid CSRF token header.
+- Socket.IO real-time updates verify the same session cookie during handshake.
+- Failed login attempts are rate-limited and temporarily locked to resist brute-force attempts.
+
+## Modules
+
+- **Overview:** Backend, SQLite, OBS, network mode, Tailscale summary, active event, feed counts, and quick actions.
+- **Cameras:** Register physical cameras (`CAM-0001`…), reveal/copy connection details, rotate or revoke SRT credentials.
+- **Events & Profiles:** Use built-in sports templates or custom profiles, manage lifecycle transitions, assign cameras, and switch network modes.
+- **Network:** Configure and diagnose Local LAN, Tailscale, Public Internet, and Custom modes, plus inspect UDP port allocations and firewall rules.
+- **Live Monitoring:** Real-time camera feed states (`connected`, `connecting`, `disconnected`, `inactive`, `error`), OBS scene/source inventory, and redacted diagnostic logs.
+- **Settings & Backups:** Online SQLite backups, restore, and redacted diagnostic JSON export.
