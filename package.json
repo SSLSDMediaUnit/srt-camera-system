@@ -1,0 +1,38 @@
+{
+  "name": "srt-camera-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted multi-camera SRT streaming management platform with LAN, Tailscale, and Public Internet support",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,dashboard,docs -c cyan,green,magenta \"npm run dev -w @srt/server\" \"npm run dev -w @srt/dashboard\" \"npm run dev -w @srt/docs\"",
+    "dev:server": "npm run dev -w @srt/server",
+    "dev:dashboard": "npm run dev -w @srt/dashboard",
+    "dev:docs": "npm run dev -w @srt/docs",
+    "build:packages": "npm run build -w @srt/shared && npm run build -w @srt/config && npm run build -w @srt/validation && npm run build -w @srt/database",
+    "build": "npm run build:packages && npm run build -w @srt/server && npm run build -w @srt/dashboard && npm run build -w @srt/docs",
+    "start": "npm run start -w @srt/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:generate": "npm run db:generate -w @srt/database",
+    "db:migrate": "npm run db:migrate -w @srt/database",
+    "db:seed": "npm run db:seed -w @srt/database",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "keygen": "node scripts/generate-keys.mjs",
+    "backup": "node scripts/backup-db.mjs",
+    "setup": "node scripts/setup-env.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
